@@ -1,11 +1,18 @@
-# 🛠️ Wiki: Help Desk Ticketing System
+# 🛠️ Help Desk Ticketing System
 
-¡Bienvenido a la documentación oficial del proyecto! Este sistema gestiona incidencias técnicas optimizando los tiempos de respuesta.
+Sistema de gestión de incidencias (Help Desk) diseñado para optimizar el soporte técnico interno.
 
-## 📌 Índice de la Documentación
-1. [Arquitectura del Sistema](Arquitectura)
-2. [Base de Datos (DER)](Base-de-Datos)
-3. [Lógica y Modelado (UML)](Logica-y-Modelado)
-4. [Flujo de Trabajo y GitFlow](Flujo-de-Trabajo)
+Permite:
+- Reportar problemas (Clientes)
+- Gestionar tickets (Técnicos)
+- Supervisar el sistema (Administradores)
 
-**Stack Tecnológico:** Java (Spring Boot) ☕ | TypeScript (Frontend) 💻 | PostgreSQL 🐘
+---
+
+## 📚 Contenido de la Wiki
+
+- [Características Principales](Caracteristicas)
+- [Arquitectura y Diseño](Arquitectura)
+- [Stack Tecnológico](Stack)
+- [Estructura del Proyecto](Estructura)
+- [Instalación Local](Instalacion)
