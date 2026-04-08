@@ -8,6 +8,7 @@ El sistema sigue:
 ---
 
 ## 📌 Diagrama de Contexto
+<img width="551" height="399" alt="diagramaDeContexto drawio" src="https://github.com/user-attachments/assets/3424e2f8-27e7-4a2f-8290-54726473a15b" />
 
 Incluye:
 - Usuarios (Cliente, Técnico, Admin)
@@ -31,6 +32,9 @@ Relaciones:
 ---
 
 ## 🧩 Diagrama de Clases
+
+
+![DiagramaClasesV2](https://github.com/user-attachments/assets/3baca762-3889-4309-b245-054d37b9646a)
 
 Capas del backend:
 
