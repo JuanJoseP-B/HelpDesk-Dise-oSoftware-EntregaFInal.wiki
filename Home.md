@@ -13,6 +13,4 @@ Permite:
 
 - [Características Principales](Caracteristicas)
 - [Arquitectura y Diseño](Arquitectura)
-- [Stack Tecnológico](Stack)
 - [Estructura del Proyecto](Estructura)
-- [Instalación Local](Instalacion)
