@@ -1,17 +1,58 @@
-## 📂 Estructura del Proyecto
-
-El repositorio sigue un enfoque de monorepositorio, separando claramente el cliente del servidor:
-
-* ☕ **`backend/`** *(Java + Spring Boot)*
-    * ⚙️ **`src/main/java/.../config/`**: Configuraciones (Seguridad, LDAP, CORS).
-    * 🚦 **`src/main/java/.../controllers/`**: Endpoints de la API REST.
-    * 📦 **`src/main/java/.../models/`**: Entidades de BD y clases del Patrón State.
-    * 🗄️ **`src/main/java/.../repositories/`**: Interfaces JPA para PostgreSQL.
-    * 🧠 **`src/main/java/.../services/`**: Lógica de negocio principal.
-* 💻 **`frontend/`** *(TypeScript)*
-    * 🧱 **`src/components/`**: Componentes visuales reutilizables.
-    * 📄 **`src/pages/`**: Vistas de la aplicación (Dashboard, Login).
-    * 🌐 **`src/services/`**: Peticiones HTTP hacia el backend.
-    * 🏷️ **`src/types/`**: Interfaces y tipado estricto.
-* 📚 **`docs/`**: Almacenamiento de diagramas UML y recursos visuales.
-* 📖 **`README.md`**: Punto de entrada a la documentación.
+# 📂 Estructura del proyecto
+com.helpdesk
+├── HelpDeskApplication.java
+│
+├── domain                          ← Núcleo de negocio (sin frameworks)
+│   ├── entity                      ← Entidades con lógica de dominio
+│   │   ├── Incidencia.java
+│   │   ├── Usuario.java
+│   │   ├── Rol.java
+│   │   ├── Asignacion.java
+│   │   ├── AcuerdoServicio.java
+│   │   ├── Notificacion.java
+│   │   ├── HistorialEstado.java
+│   │   └── Comentario.java
+│   ├── valueobject                 ← Objetos de valor inmutables
+│   │   ├── Email.java
+│   │   └── Prioridad.java
+│   ├── event                       ← Eventos de dominio
+│   │   ├── TicketCreadoEvent.java
+│   │   ├── EstadoCambiadoEvent.java
+│   │   ├── TicketAsignadoEvent.java
+│   │   ├── TicketResueltoEvent.java
+│   │   └── SlaVioladoEvent.java
+│   ├── repository                  ← Puertos (interfaces puras)
+│   │   ├── IncidenciaRepository.java
+│   │   ├── UsuarioRepository.java
+│   │   └── ...
+│   ├── service                     ← Servicios de dominio
+│   │   ├── AsignacionService.java
+│   │   └── SlaService.java
+│   └── enums
+│       ├── EstadoIncidencia.java
+│       ├── NivelPrioridad.java
+│       ├── RolUsuario.java
+│       └── TipoNotificacion.java
+│
+├── application                     ← Orquestación de casos de uso
+│   ├── dto
+│   │   ├── request                 ← DTOs de entrada (validados)
+│   │   └── response                ← DTOs de salida
+│   ├── command                     ← Intenciones de cambio (CQRS)
+│   ├── usecase                     ← Casos de uso por actor
+│   └── service                     ← Servicios de aplicación
+│
+├── infrastructure                  ← Adaptadores tecnológicos
+│   ├── persistence                 ← JPA + Spring Data
+│   │   ├── entity                  ← Entidades JPA (@Entity)
+│   │   ├── repository              ← Implementaciones de puertos
+│   │   └── mapper                  ← MapStruct (JPA ↔ Domain)
+│   ├── notification                ← Adaptador SMTP
+│   ├── event                       ← Publicador Spring Events
+│   ├── security                    ← JWT, filtros, UserDetails
+│   └── config                      ← Beans de Spring
+│
+└── presentation                    ← API REST
+├── controller                  ← @RestController
+├── filter                      ← JWT Filter
+└── exception                   ← @ControllerAdvice + handlers
